@@ -213,3 +213,33 @@ while(True):
         mirobot_wait_finish()                 # Wait for the movement to complete
         uart.write("M3S0\n")                  # Turn off the air pump
         break
+def populate():
+            xpositions = list()
+            ypositions = list()
+            img = sensor.snapshot()
+            blobs = img.find_blobs(thresholds, roi = color_roi, x_stride=2, y_stride=2,pixels_threshold=150)
+            if len(blobs) != 0:
+                nnpx = blobs[0].cx()
+                nnpy = blobs[0].cy()
+                blob1 = []
+                for i in range(10):
+                    distance = 20
+                    nearest_blob = None
+                    img = sensor.snapshot()
+                    for blob in img.find_blobs(thresholds, roi = color_roi, x_stride=2, y_stride=2,pixels_threshold=150):
+                        current_distance = math.sqrt((blob.cx()-nnpx)**2 + (blob.cy() - nnpy)**2)
+                        if current_distance < distance:
+                            distance = current_distance
+                            nearest_blob = blob
+                    blob1.append(nearest_blob)
+                    nnpx = nearest_blob.cx()
+                    nnpy = nearest_blob.cy()
+                for blob in blob1:
+                    xpositions.append(blob.cx())
+                    ypositions.append(blob.cy())
+                meanX = sum(xpositions) / len(xpositions)
+                meanY = sum(ypositions) / len(ypositions)
+                varianceX = sum((x - meanX)**2 for x in xpositions) / (len(xpositions) - 1)
+                varianceY = sum((y - meanY)**2 for y in ypositions) / (len(ypositions) - 1)
+                stdX = math.sqrt(varianceX)
+                stdY = math.sqrt(varianceY)
