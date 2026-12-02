@@ -1,2 +1,4 @@
 Version 1.0:
 The first commit of the code had some problems. When I actually ran the code with the Mirobot, it didn't pick up blocks properly. Although the arm moved as it should have, the end-effector didn't rotate accordingly, and it even missed the block by a few inches. It might be because of user error and a calibration issue, but the accuracy I hope to fix by implementing some new features. First is a basic uncertainty layer.
+Version 1.1:
+The second commit of my code has not been tested physically yet, I plan on doing that later today. The code implements a function called "populate" which will be changed later, as it is a little misleading. When called the function will take snapshots from the camera and will calculate the mean position and standard deviation of the coordinates. This is the beginning of an uncertainty layer, which will hopefully be used to make the robot more accurate.
